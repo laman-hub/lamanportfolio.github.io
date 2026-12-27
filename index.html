@@ -1,0 +1,658 @@
+<!-- ... existing code ... -->
+    <title>Портфолио — Дизайн и Разработка</title>
+    <!-- Подключение шрифтов Inter и Cormorant Garamond для редакционного контраста -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Иконки Lucide -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                        serif: ['Cormorant Garamond', 'Georgia', 'serif'],
+                    },
+                    colors: {
+                        paper: {
+                            light: '#f5efe6',
+                            dark: '#161210',
+                        },
+                        card: {
+                            light: '#fbf7f2',
+                            dark: '#211b18',
+                        },
+                        wine: {
+                            DEFAULT: '#4a1018',
+                            hover: '#611520',
+                            dark: '#8c2332',
+                            darkHover: '#6d1925',
+                        },
+                        olive: {
+                            DEFAULT: '#56654a',
+                            dark: '#879978',
+                        },
+                        umber: {
+                            DEFAULT: '#241d19',
+                            muted: '#665950',
+                        }
+                    },
+                    animation: {
+                        'float': 'float 7s ease-in-out infinite',
+                        'slow-spin': 'slowSpin 36s linear infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        },
+                        slowSpin: {
+                            '0%': { transform: 'rotate(0deg)' },
+                            '100%': { transform: 'rotate(360deg)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Редакционная сетка арт-каталога */
+        .bg-grid-pattern {
+            background-size: 48px 48px;
+            background-image: 
+                linear-gradient(to right, rgba(74, 16, 24, 0.055) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(74, 16, 24, 0.055) 1px, transparent 1px);
+        }
+        .dark .bg-grid-pattern {
+            background-image: 
+                linear-gradient(to right, rgba(245, 239, 230, 0.045) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(245, 239, 230, 0.045) 1px, transparent 1px);
+        }
+        /* Аккуратный скроллбар модального окна */
+        .modal-scroll::-webkit-scrollbar {
+            width: 6px;
+        }
+        .modal-scroll::-webkit-scrollbar-thumb {
+            background: rgba(74, 16, 24, 0.28);
+            border-radius: 9999px;
+        }
+        .editorial-rule {
+            height: 1px;
+            background: linear-gradient(90deg, rgba(74, 16, 24, 0.35), rgba(86, 101, 74, 0.25), transparent);
+        }
+        .dark .editorial-rule {
+            background: linear-gradient(90deg, rgba(140, 35, 50, 0.55), rgba(135, 153, 120, 0.35), transparent);
+        }
+    </style>
+</head>
+<body class="bg-paper-light text-umber dark:bg-paper-dark dark:text-[#efe7dc] antialiased selection:bg-wine selection:text-[#fbf7f2] dark:selection:bg-wine-dark dark:selection:text-[#fbf7f2] transition-colors duration-300">
+
+    <!-- Навигация в духе арт-каталога -->
+    <header class="sticky top-0 z-40 backdrop-blur-md bg-paper-light/85 dark:bg-paper-dark/85 border-b border-[#dfd3c3]/80 dark:border-[#352c27]/80">
+        <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+            <a href="#" class="flex items-center gap-3 group">
+                <span class="w-8 h-8 rounded-lg bg-wine dark:bg-wine-dark text-[#fbf7f2] flex items-center justify-center font-serif text-lg font-semibold tracking-tight shadow-sm group-hover:scale-105 transition-transform">№</span>
+                <span class="text-xs font-semibold uppercase tracking-[0.2em] text-umber dark:text-[#efe7dc]">Каталог работ</span>
+            </a>
+
+            <nav class="hidden md:flex items-center gap-8 text-xs uppercase tracking-[0.14em] font-medium text-umber-muted dark:text-[#b8a99a]">
+                <a href="#skills" class="hover:text-wine dark:hover:text-[#e07a88] transition-colors">Навыки</a>
+                <a href="#projects" class="hover:text-wine dark:hover:text-[#e07a88] transition-colors">Проекты</a>
+                <a href="#contact" class="hover:text-wine dark:hover:text-[#e07a88] transition-colors">Контакт</a>
+            </nav>
+
+            <div class="flex items-center gap-2.5">
+                <button id="theme-toggle" aria-label="Переключить тему" class="p-2.5 rounded-xl bg-card-light dark:bg-card-dark border border-[#dfd3c3] dark:border-[#352c27] text-umber dark:text-[#efe7dc] hover:border-wine/50 dark:hover:border-wine-dark transition-all">
+                    <i data-lucide="sun" class="w-4 h-4 hidden dark:block"></i>
+                    <i data-lucide="moon" class="w-4 h-4 block dark:hidden"></i>
+                </button>
+                <button id="mobile-menu-btn" aria-label="Меню" class="md:hidden p-2.5 rounded-xl bg-card-light dark:bg-card-dark border border-[#dfd3c3] dark:border-[#352c27] text-umber dark:text-[#efe7dc]">
+                    <i data-lucide="menu" class="w-4 h-4"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Мобильное меню -->
+        <div id="mobile-menu" class="hidden md:hidden border-t border-[#dfd3c3] dark:border-[#352c27] bg-card-light dark:bg-card-dark px-6 py-4 space-y-3 text-xs uppercase tracking-[0.14em] font-medium">
+            <a href="#skills" class="block py-1.5 mobile-link hover:text-wine dark:hover:text-[#e07a88]">Навыки</a>
+            <a href="#projects" class="block py-1.5 mobile-link hover:text-wine dark:hover:text-[#e07a88]">Проекты</a>
+            <a href="#contact" class="block py-1.5 mobile-link hover:text-wine dark:hover:text-[#e07a88]">Контакт</a>
+        </div>
+    </header>
+
+    <main>
+        <!-- Главный экран (Hero) -->
+        <section class="relative overflow-hidden bg-grid-pattern py-20 sm:py-28 border-b border-[#dfd3c3]/70 dark:border-[#352c27]/70">
+            <div class="max-w-6xl mx-auto px-6">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                    <div class="lg:col-span-7 space-y-6">
+                        <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-card-light dark:bg-card-dark border border-[#dfd3c3] dark:border-[#352c27] text-[11px] font-semibold uppercase tracking-[0.16em] text-wine dark:text-[#e07a88]">
+                            <span class="w-2 h-2 rounded-full bg-wine dark:bg-wine-dark"></span>
+                            Выпуск 2026
+                        </div>
+
+                        <h1 class="font-serif text-5xl sm:text-6xl lg:text-7xl font-semibold leading-[1.02] tracking-tight text-umber dark:text-[#fbf7f2]">
+                            Обо мне и моих <span class="italic font-medium text-wine dark:text-[#d96b7a]">проектах</span> 
+                        </h1>
+
+                        <div class="editorial-rule max-w-md"></div>
+
+                        <p class="text-base sm:text-lg text-umber-muted dark:text-[#bfb0a1] max-w-xl leading-relaxed">
+                            Проектирую и собираю веб-продукты, дизайн-системы и интерактивные сервисы. Фокус на выразительной типографике, продуманной архитектуре и чистом коде.
+                        </p>
+
+                        <div class="flex flex-wrap items-center gap-4 pt-2">
+                            <a href="#projects" class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl bg-wine hover:bg-wine-hover dark:bg-wine-dark dark:hover:bg-wine-darkHover text-[#fbf7f2] font-medium text-sm transition-all shadow-lg shadow-wine/20 dark:shadow-black/35 hover:-translate-y-0.5">
+                                Смотреть проекты
+                                <i data-lucide="arrow-down-right" class="w-4 h-4"></i>
+                            </a>
+                            <a href="#contact" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-card-light hover:bg-[#ece1d1] dark:bg-card-dark dark:hover:bg-[#2b231f] border border-[#dfd3c3] dark:border-[#352c27] text-umber dark:text-[#efe7dc] font-medium text-sm transition-all">
+                                Обсудить задачу
+                            </a>
+                        </div>
+
+                        <!-- Редакционные метрики -->
+                        <div class="grid grid-cols-3 gap-6 pt-6 border-t border-[#dfd3c3]/80 dark:border-[#352c27]/80 max-w-lg">
+                            <div>
+                                <div class="font-serif text-3xl font-semibold text-wine dark:text-[#e07a88]">06+</div>
+                                <div class="text-[11px] uppercase tracking-[0.12em] text-umber-muted dark:text-[#a99a8c] mt-0.5">Кейсов в каталоге</div>
+                            </div>
+                            <div>
+                                <div class="font-serif text-3xl font-semibold text-olive dark:text-olive-dark">120+</div>
+                                <div class="text-[11px] uppercase tracking-[0.12em] text-umber-muted dark:text-[#a99a8c] mt-0.5">UI-компонентов</div>
+                            </div>
+                            <div>
+                                <div class="font-serif text-3xl font-semibold text-umber dark:text-[#fbf7f2]">100%</div>
+                                <div class="text-[11px] uppercase tracking-[0.12em] text-umber-muted dark:text-[#a99a8c] mt-0.5">Адаптивность</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Геометрическая SVG-композиция арт-каталога (без фото людей) -->
+                    <div class="lg:col-span-5 relative flex items-center justify-center min-h-[360px] sm:min-h-[430px]">
+                        <div class="relative w-72 h-72 sm:w-88 sm:h-88 flex items-center justify-center">
+                            <svg viewBox="0 0 360 360" class="w-full h-full animate-float" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                <!-- Внешнее кольцо сетки -->
+                                <circle cx="180" cy="180" r="164" stroke="currentColor" class="text-wine/25 dark:text-wine-dark/35" stroke-width="1" stroke-dasharray="5 6" />
+                                <!-- Оливковый монолит -->
+                                <rect x="44" y="64" width="184" height="248" rx="28" class="fill-olive/18 dark:fill-olive-dark/15 stroke-olive/50 dark:stroke-olive-dark/40" stroke-width="1.2" transform="rotate(-6 44 64)" />
+                                <!-- Глубокий винный блок -->
+                                <rect x="112" y="44" width="204" height="244" rx="28" class="fill-wine dark:fill-wine-dark" />
+                                <!-- Внутренние типографические линии -->
+                                <circle cx="214" cy="128" r="46" stroke="#fbf7f2" stroke-opacity="0.28" stroke-width="1.5" />
+                                <path d="M144 214H284" stroke="#fbf7f2" stroke-opacity="0.45" stroke-width="1.5" />
+                                <path d="M144 240H242" stroke="#fbf7f2" stroke-opacity="0.25" stroke-width="1.5" />
+                                <circle cx="148" cy="86" r="6" fill="#e6d6c3" />
+                            </svg>
+
+                            <!-- Малый плавающий бейдж -->
+                            <div class="absolute -bottom-2 left-2 sm:left-4 px-4 py-3 rounded-2xl bg-card-light/95 dark:bg-card-dark/95 backdrop-blur-md border border-[#dfd3c3] dark:border-[#352c27] shadow-xl">
+                                <div class="text-[10px] uppercase tracking-[0.16em] text-olive dark:text-olive-dark font-semibold">Композиция</div>
+                                <div class="font-serif text-lg font-semibold text-umber dark:text-[#fbf7f2]">Сетка · Ритм · Форма</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Раздел: Навыки -->
+        <section id="skills" class="py-20 sm:py-28 border-b border-[#dfd3c3]/70 dark:border-[#352c27]/70">
+            <div class="max-w-6xl mx-auto px-6">
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
+                    <div>
+                        <span class="text-xs font-semibold uppercase tracking-[0.2em] text-wine dark:text-[#e07a88]">Раздел 01 · Компетенции</span>
+                        <h2 class="font-serif text-4xl sm:text-5xl font-semibold mt-2 text-umber dark:text-[#fbf7f2]">Навыки и инструменты</h2>
+                    </div>
+                    <p class="text-sm text-umber-muted dark:text-[#b8a99a] max-w-md leading-relaxed">
+                        Сочетаю визуальную дисциплину каталожного дизайна с практической инженерной реализацией интерфейсов.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <!-- Карточка 1 -->
+                    <div class="group p-7 rounded-3xl bg-card-light dark:bg-card-dark border border-[#dfd3c3] dark:border-[#352c27] hover:border-wine/50 dark:hover:border-wine-dark transition-all duration-300 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-6">
+                                <div class="w-11 h-11 rounded-2xl bg-wine/10 dark:bg-wine-dark/20 text-wine dark:text-[#e07a88] flex items-center justify-center">
+                                    <i data-lucide="pen-tool" class="w-5 h-5"></i>
+                                </div>
+                                <span class="font-serif text-xl italic text-umber-muted dark:text-[#9c8d7f]">01</span>
+                            </div>
+                            <h3 class="text-lg font-semibold mb-2">UI/UX и дизайн-системы</h3>
+                            <p class="text-sm text-umber-muted dark:text-[#b8a99a] leading-relaxed mb-6">
+                                Проектирование сеток, токенов оформления, интерактивных прототипов и масштабируемых библиотек компонентов.
+                            </p>
+                        </div>
+                        <div class="space-y-3 pt-4 border-t border-[#e8dccb] dark:border-[#352c27]">
+                            <div class="flex justify-between text-xs font-medium">
+                                <span>Уровень владения</span>
+                                <span class="text-wine dark:text-[#e07a88]">95%</span>
+                            </div>
+                            <div class="h-1.5 rounded-full bg-[#e8dccb] dark:bg-[#322924] overflow-hidden">
+                                <div class="h-full w-[95%] rounded-full bg-wine dark:bg-wine-dark"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Карточка 2 -->
+                    <div class="group p-7 rounded-3xl bg-card-light dark:bg-card-dark border border-[#dfd3c3] dark:border-[#352c27] hover:border-olive/60 dark:hover:border-olive-dark transition-all duration-300 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-6">
+                                <div class="w-11 h-11 rounded-2xl bg-olive/15 dark:bg-olive-dark/20 text-olive dark:text-olive-dark flex items-center justify-center">
+                                    <i data-lucide="code-2" class="w-5 h-5"></i>
+                                </div>
+                                <span class="font-serif text-xl italic text-umber-muted dark:text-[#9c8d7f]">02</span>
+                            </div>
+                            <h3 class="text-lg font-semibold mb-2">Фронтенд-разработка</h3>
+                            <p class="text-sm text-umber-muted dark:text-[#b8a99a] leading-relaxed mb-6">
+                                Семантическая вёрстка, адаптивные раскладки, доступность и плавная анимация на современном стеке.
+                            </p>
+                        </div>
+                        <div class="space-y-3 pt-4 border-t border-[#e8dccb] dark:border-[#352c27]">
+                            <div class="flex justify-between text-xs font-medium">
+                                <span>Уровень владения</span>
+                                <span class="text-olive dark:text-olive-dark">90%</span>
+                            </div>
+                            <div class="h-1.5 rounded-full bg-[#e8dccb] dark:bg-[#322924] overflow-hidden">
+                                <div class="h-full w-[90%] rounded-full bg-olive dark:bg-olive-dark"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Карточка 3 -->
+                    <div class="group p-7 rounded-3xl bg-card-light dark:bg-card-dark border border-[#dfd3c3] dark:border-[#352c27] hover:border-wine/50 dark:hover:border-wine-dark transition-all duration-300 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-6">
+                                <div class="w-11 h-11 rounded-2xl bg-wine/10 dark:bg-wine-dark/20 text-wine dark:text-[#e07a88] flex items-center justify-center">
+                                    <i data-lucide="layout-grid" class="w-5 h-5"></i>
+                                </div>
+                                <span class="font-serif text-xl italic text-umber-muted dark:text-[#9c8d7f]">03</span>
+                            </div>
+                            <h3 class="text-lg font-semibold mb-2">Архитектура продуктов</h3>
+                            <p class="text-sm text-umber-muted dark:text-[#b8a99a] leading-relaxed mb-6">
+                                Структурирование информационных панелей, документации, сценариев навигации и пользовательских потоков.
+                            </p>
+                        </div>
+                        <div class="space-y-3 pt-4 border-t border-[#e8dccb] dark:border-[#352c27]">
+                            <div class="flex justify-between text-xs font-medium">
+                                <span>Уровень владения</span>
+                                <span class="text-wine dark:text-[#e07a88]">88%</span>
+                            </div>
+                            <div class="h-1.5 rounded-full bg-[#e8dccb] dark:bg-[#322924] overflow-hidden">
+                                <div class="h-full w-[88%] rounded-full bg-wine dark:bg-wine-dark"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Раздел: Проекты -->
+        <section id="projects" class="py-20 sm:py-28 border-b border-[#dfd3c3]/70 dark:border-[#352c27]/70">
+            <div class="max-w-6xl mx-auto px-6">
+                <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
+                    <div>
+                        <span class="text-xs font-semibold uppercase tracking-[0.2em] text-wine dark:text-[#e07a88]">Раздел 02 · Избранное</span>
+                        <h2 class="font-serif text-4xl sm:text-5xl font-semibold mt-2 text-umber dark:text-[#fbf7f2]">Проекты</h2>
+                    </div>
+
+                    <!-- Фильтры проектов -->
+                    <div class="flex flex-wrap gap-2" role="group" aria-label="Фильтр проектов">
+                        <button data-filter="all" class="filter-btn active px-4 py-2 rounded-xl text-xs font-semibold uppercase tracking-wider bg-wine text-[#fbf7f2] dark:bg-wine-dark transition-all">Все</button>
+                        <button data-filter="design" class="filter-btn px-4 py-2 rounded-xl text-xs font-semibold uppercase tracking-wider bg-[#eadfce] text-umber-muted dark:bg-[#2a231f] dark:text-[#c7b8a9] hover:text-umber transition-all">Дизайн</button>
+                        <button data-filter="dev" class="filter-btn px-4 py-2 rounded-xl text-xs font-semibold uppercase tracking-wider bg-[#eadfce] text-umber-muted dark:bg-[#2a231f] dark:text-[#c7b8a9] hover:text-umber transition-all">Разработка</button>
+                        <button data-filter="system" class="filter-btn px-4 py-2 rounded-xl text-xs font-semibold uppercase tracking-wider bg-[#eadfce] text-umber-muted dark:bg-[#2a231f] dark:text-[#c7b8a9] hover:text-umber transition-all">Системы</button>
+                    </div>
+                </div>
+
+                <!-- Сетка проектов (заполняется скриптом) -->
+                <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7"></div>
+            </div>
+        </section>
+
+        <!-- Раздел: Контакты -->
+        <section id="contact" class="py-20 sm:py-28">
+<!-- ... existing code ... -->
+                            <div class="flex flex-wrap gap-3 pt-2">
+                                <a href="#" aria-label="GitHub" class="p-3 rounded-xl bg-card-light dark:bg-card-dark border border-[#dfd3c3] dark:border-[#352c27] hover:border-wine dark:hover:border-wine-dark transition-colors">
+                                    <i data-lucide="github" class="w-4 h-4"></i>
+                                </a>
+                                <a href="#" aria-label="Telegram" class="p-3 rounded-xl bg-card-light dark:bg-card-dark border border-[#dfd3c3] dark:border-[#352c27] hover:border-wine dark:hover:border-wine-dark transition-colors">
+                                    <i data-lucide="send" class="w-4 h-4"></i>
+                                </a>
+                                <a href="#" aria-label="Dribbble" class="p-3 rounded-xl bg-card-light dark:bg-card-dark border border-[#dfd3c3] dark:border-[#352c27] hover:border-wine dark:hover:border-wine-dark transition-colors">
+                                    <i data-lucide="globe" class="w-4 h-4"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-7">
+                        <form id="contact-form" novalidate class="p-7 sm:p-9 rounded-3xl bg-card-light dark:bg-card-dark border border-[#dfd3c3] dark:border-[#352c27] space-y-5 shadow-sm">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                                <div>
+                                    <label for="subject" class="block text-xs font-semibold uppercase tracking-wider mb-2 text-umber-muted dark:text-[#bfb0a1]">Тема запроса *</label>
+                                    <input type="text" id="subject" name="subject" placeholder="Редизайн интерфейса" class="w-full px-4 py-3 rounded-xl bg-paper-light dark:bg-paper-dark border border-[#dfd3c3] dark:border-[#352c27] text-sm focus:outline-none focus:border-wine dark:focus:border-wine-dark transition-colors">
+                                </div>
+                                <div>
+                                    <label for="email" class="block text-xs font-semibold uppercase tracking-wider mb-2 text-umber-muted dark:text-[#bfb0a1]">Электронная почта *</label>
+                                    <input type="email" id="email" name="email" placeholder="hello@example.com" class="w-full px-4 py-3 rounded-xl bg-paper-light dark:bg-paper-dark border border-[#dfd3c3] dark:border-[#352c27] text-sm focus:outline-none focus:border-wine dark:focus:border-wine-dark transition-colors">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="message" class="block text-xs font-semibold uppercase tracking-wider mb-2 text-umber-muted dark:text-[#bfb0a1]">Сообщение *</label>
+                                <textarea id="message" name="message" rows="5" placeholder="Опишите задачу, сроки или формат сотрудничества..." class="w-full px-4 py-3 rounded-xl bg-paper-light dark:bg-paper-dark border border-[#dfd3c3] dark:border-[#352c27] text-sm focus:outline-none focus:border-wine dark:focus:border-wine-dark transition-colors resize-y"></textarea>
+                            </div>
+
+                            <div id="form-feedback" class="hidden px-4 py-3 rounded-xl text-sm font-medium" role="status"></div>
+
+                            <button type="submit" class="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-wine hover:bg-wine-hover dark:bg-wine-dark dark:hover:bg-wine-darkHover text-[#fbf7f2] font-medium text-sm transition-all inline-flex items-center justify-center gap-2">
+                                <span>Отправить сообщение</span>
+                                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Футер -->
+    <footer class="py-8 border-t border-[#dfd3c3]/80 dark:border-[#352c27]/80 text-xs text-umber-muted dark:text-[#9c8d7f]">
+        <div class="max-w-6xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <p>© 2026 Каталог работ. Все права защищены.</p>
+            <p class="font-serif italic text-sm">Редакционный минимализм и точность</p>
+        </div>
+    </footer>
+
+    <!-- Модальное окно проекта -->
+    <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-[#140e0c]/75 backdrop-blur-sm opacity-0 transition-opacity duration-300">
+        <div class="relative w-full max-w-2xl max-h-[90vh] overflow-y-auto modal-scroll bg-card-light dark:bg-card-dark rounded-3xl border border-[#dfd3c3] dark:border-[#352c27] shadow-2xl transform scale-95 transition-transform duration-300" id="modal-content">
+            <button id="close-modal" aria-label="Закрыть" class="absolute top-4 right-4 z-10 p-2 rounded-full bg-card-light/90 dark:bg-card-dark/90 backdrop-blur-md text-umber dark:text-[#efe7dc] hover:bg-[#eadfce] dark:hover:bg-[#322924] transition-colors">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+            <div id="modal-cover" class="h-48 sm:h-60 w-full flex items-center justify-center"></div>
+            <div class="p-6 sm:p-8">
+                <div class="flex items-center gap-2 mb-3">
+                    <span id="modal-category" class="px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider rounded-md bg-[#eadfce] dark:bg-[#2a231f] text-umber-muted dark:text-[#c7b8a9]"></span>
+                </div>
+                <h3 id="modal-title" class="font-serif text-3xl font-semibold mb-3"></h3>
+                <p id="modal-description" class="text-sm text-umber-muted dark:text-[#bfb0a1] leading-relaxed mb-6"></p>
+                
+                <div class="mb-6">
+                    <h4 class="text-xs font-semibold uppercase tracking-wider text-umber-muted dark:text-[#9c8d7f] mb-3">Стек технологий</h4>
+                    <div id="modal-stack" class="flex flex-wrap gap-2"></div>
+                </div>
+
+                <div class="flex flex-wrap gap-3 pt-4 border-t border-[#e8dccb] dark:border-[#352c27]">
+                    <a href="#" id="modal-demo-link" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-wine hover:bg-wine-hover dark:bg-wine-dark dark:hover:bg-wine-darkHover text-[#fbf7f2] text-xs font-medium transition-colors">
+                        Открыть проект
+                        <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                    </a>
+                    <button id="modal-close-btn" class="px-5 py-2.5 rounded-xl bg-[#eadfce] dark:bg-[#2a231f] text-umber dark:text-[#dfd3c3] text-xs font-medium hover:bg-[#dfd0bc] dark:hover:bg-[#382f2a] transition-colors">
+                        Закрыть
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        lucide.createIcons();
+
+        // Генератор геометрического SVG-паттерна для карточек проектов
+        function buildProjectSvg(variant, iconName) {
+            const shapes = {
+                0: `<circle cx="280" cy="92" r="78" stroke="#fbf7f2" stroke-opacity="0.18" stroke-width="1.5"/>
+                    <rect x="-18" y="24" width="120" height="120" rx="22" stroke="#fbf7f2" stroke-opacity="0.18" stroke-width="1.5" transform="rotate(-12 -18 24)"/>`,
+                1: `<polygon points="310,18 370,150 245,150" stroke="#fbf7f2" stroke-opacity="0.2" stroke-width="1.5" fill="none"/>
+                    <circle cx="72" cy="118" r="54" fill="#fbf7f2" fill-opacity="0.08"/>`,
+                2: `<line x1="0" y1="44" x2="420" y2="44" stroke="#fbf7f2" stroke-opacity="0.16" stroke-width="1.2"/>
+                    <line x1="0" y1="128" x2="420" y2="128" stroke="#fbf7f2" stroke-opacity="0.16" stroke-width="1.2"/>
+                    <circle cx="315" cy="86" r="42" stroke="#fbf7f2" stroke-opacity="0.22" stroke-width="1.5"/>`
+            };
+            return `
+                <svg viewBox="0 0 400 176" class="absolute inset-0 w-full h-full pointer-events-none" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    ${shapes[variant % 3]}
+                </svg>
+                <div class="relative z-10 w-16 h-16 rounded-2xl bg-[#fbf7f2]/15 backdrop-blur-md border border-[#fbf7f2]/25 flex items-center justify-center text-[#fbf7f2] transition-transform duration-500 group-hover:scale-110 group-hover:-rotate-3">
+                    <i data-lucide="${iconName}" class="w-8 h-8"></i>
+                </div>
+            `;
+        }
+
+        // Данные проектов (редакционная палитра, без фото людей и имён)
+        const projectsData = [
+            {
+                id: 1,
+                code: "№ 01",
+                title: "Аналитический дашборд SaaS",
+                category: "system",
+                categoryLabel: "Системы",
+                shortDesc: "Платформа для мониторинга метрик и визуализации данных в реальном времени.",
+                fullDesc: "Комплексный интерфейс аналитической платформы с поддержкой тёмной и светлой тем, гибкой настройкой виджетов, интерактивными графиками и мгновенной фильтрацией массивов данных. Особое внимание уделено читаемости таблиц и высокой скорости отклика.",
+                stack: ["React", "TypeScript", "Tailwind CSS", "Charts"],
+                gradient: "from-[#360b11] via-[#4a1018] to-[#241d19]",
+                icon: "bar-chart-3"
+            },
+            {
+                id: 2,
+                code: "№ 02",
+                title: "Дизайн-система Core UI",
+                category: "design",
+                categoryLabel: "Дизайн",
+                shortDesc: "Библиотека из 120+ переиспользуемых компонентов и токенов для веб-приложений.",
+                fullDesc: "Единая система проектирования, включающая типографическую шкалу, цветовую палитру, сетки, состояния всех интерактивных элементов и подробную документацию для разработчиков. Позволила сократить время запуска новых интерфейсов на 40%.",
+                stack: ["Figma", "Auto Layout", "Design Tokens", "Storybook"],
+                gradient: "from-[#4a1018] via-[#6d1925] to-[#56654a]",
+                icon: "layers"
+            },
+            {
+                id: 3,
+                code: "№ 03",
+                title: "Каталог предметов быта",
+                category: "dev",
+                categoryLabel: "Разработка",
+                shortDesc: "Быстрая витрина с акцентом на типографику, плавные переходы и удобную корзину.",
+                fullDesc: "Адаптивное веб-приложение с мгновенным поиском, фильтрацией по атрибутам и оптимизированным процессом оформления заказа. Реализованы плавные микровзаимодействия и высокая производительность по метрикам Core Web Vitals.",
+                stack: ["HTML5", "Tailwind CSS", "JavaScript", "REST API"],
+                gradient: "from-[#56654a] via-[#404d37] to-[#241d19]",
+                icon: "shopping-bag"
+            },
+            {
+                id: 4,
+                code: "№ 04",
+                title: "Трекер задач и проектов",
+                category: "dev",
+                categoryLabel: "Разработка",
+                shortDesc: "Инструмент для командного планирования с канбан-доской и горячими клавишами.",
+                fullDesc: "Современное рабочее пространство для управления спринтами. Включает поддержку drag-and-drop для карточек, фильтрацию по статусам, уведомления и полностью адаптивный интерфейс для мобильных устройств.",
+                stack: ["Vue", "Vite", "Tailwind CSS", "LocalStorage"],
+                gradient: "from-[#4a1018] via-[#4d3f37] to-[#211b18]",
+                icon: "check-square"
+            },
+            {
+                id: 5,
+                code: "№ 05",
+                title: "Концепт мобильного банкинга",
+                category: "design",
+                categoryLabel: "Дизайн",
+                shortDesc: "Чистый интерфейс управления личными финансами и быстрыми переводами.",
+                fullDesc: "Редизайн ключевых сценариев мобильного приложения: главный экран с балансом, история операций с умной категоризацией и быстрый доступ к переводам. Спроектирован интерактивный прототип с акцентом на простоту.",
+                stack: ["UI/UX", "Figma", "Prototyping", "iOS Guidelines"],
+                gradient: "from-[#3b0c12] via-[#611520] to-[#343e2f]",
+                icon: "credit-card"
+            },
+            {
+                id: 6,
+                code: "№ 06",
+                title: "Портал документации",
+                category: "system",
+                categoryLabel: "Системы",
+                shortDesc: "Структурированная база знаний с мгновенным поиском и навигацией по коду.",
+                fullDesc: "Система для публикации технической документации с поддержкой Markdown, подсветкой синтаксиса, удобным оглавлением и автоматическим переключением темы оформления.",
+                stack: ["Architecture", "Markdown", "CSS Grid", "A11y"],
+                gradient: "from-[#611520] via-[#3d1c20] to-[#211b18]",
+                icon: "book-open"
+            }
+        ];
+
+        const projectsGrid = document.getElementById('projects-grid');
+
+        function renderProjects(filter = 'all') {
+            projectsGrid.innerHTML = '';
+            const filtered = filter === 'all' 
+                ? projectsData 
+                : projectsData.filter(p => p.category === filter);
+
+            filtered.forEach((project, idx) => {
+                const card = document.createElement('article');
+                card.className = 'group rounded-3xl bg-card-light dark:bg-card-dark border border-[#dfd3c3] dark:border-[#352c27] overflow-hidden shadow-sm hover:shadow-xl hover:border-wine/40 dark:hover:border-wine-dark/60 hover:-translate-y-1 transition-all duration-300 flex flex-col cursor-pointer';
+                card.onclick = () => openModal(project);
+
+                card.innerHTML = `
+                    <div class="h-44 bg-gradient-to-br ${project.gradient} p-6 flex items-center justify-center relative overflow-hidden">
+                        ${buildProjectSvg(idx, project.icon)}
+                        <span class="absolute top-4 left-4 font-serif italic text-sm text-[#fbf7f2]/80">${project.code}</span>
+                    </div>
+                    <div class="p-6 flex flex-col flex-grow">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-[11px] font-semibold uppercase tracking-[0.14em] text-olive dark:text-olive-dark">${project.categoryLabel}</span>
+                            <i data-lucide="arrow-up-right" class="w-4 h-4 text-umber-muted group-hover:text-wine dark:group-hover:text-[#e07a88] transition-colors"></i>
+                        </div>
+                        <h3 class="font-serif text-2xl font-semibold mb-2 text-umber dark:text-[#fbf7f2]">${project.title}</h3>
+                        <p class="text-sm text-umber-muted dark:text-[#bfb0a1] mb-5 flex-grow leading-relaxed">${project.shortDesc}</p>
+                        <div class="flex flex-wrap gap-1.5 pt-4 border-t border-[#e8dccb] dark:border-[#352c27]">
+                            ${project.stack.slice(0, 3).map(tech => `<span class="px-2.5 py-1 text-[11px] font-medium rounded-md bg-[#efe5d8] dark:bg-[#2a231f] text-umber dark:text-[#dfd3c3]">${tech}</span>`).join('')}
+                        </div>
+                    </div>
+                `;
+                projectsGrid.appendChild(card);
+            });
+            lucide.createIcons();
+        }
+
+        renderProjects();
+
+        // Фильтрация проектов
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => {
+                    b.classList.remove('active', 'bg-wine', 'text-[#fbf7f2]', 'dark:bg-wine-dark');
+                    b.classList.add('bg-[#eadfce]', 'text-umber-muted', 'dark:bg-[#2a231f]', 'dark:text-[#c7b8a9]');
+                });
+                btn.classList.add('active', 'bg-wine', 'text-[#fbf7f2]', 'dark:bg-wine-dark');
+                btn.classList.remove('bg-[#eadfce]', 'text-umber-muted', 'dark:bg-[#2a231f]', 'dark:text-[#c7b8a9]');
+                renderProjects(btn.dataset.filter);
+            });
+        });
+
+        // Модальное окно
+        const modal = document.getElementById('project-modal');
+        const modalContent = document.getElementById('modal-content');
+        const closeModalBtn = document.getElementById('close-modal');
+        const modalCloseBtnBottom = document.getElementById('modal-close-btn');
+
+        function openModal(project) {
+            document.getElementById('modal-cover').className = `h-48 sm:h-60 w-full flex items-center justify-center bg-gradient-to-br ${project.gradient} relative overflow-hidden`;
+            document.getElementById('modal-cover').innerHTML = buildProjectSvg(project.id, project.icon);
+            document.getElementById('modal-category').textContent = `${project.code} · ${project.categoryLabel}`;
+            document.getElementById('modal-title').textContent = project.title;
+            document.getElementById('modal-description').textContent = project.fullDesc;
+            document.getElementById('modal-stack').innerHTML = project.stack
+                .map(s => `<span class="px-3 py-1.5 text-xs font-medium rounded-lg bg-[#efe5d8] dark:bg-[#2a231f] text-umber dark:text-[#dfd3c3]">${s}</span>`)
+                .join('');
+            
+            lucide.createIcons();
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            setTimeout(() => {
+                modal.classList.remove('opacity-0');
+                modalContent.classList.remove('scale-95');
+                modalContent.classList.add('scale-100');
+            }, 10);
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            modal.classList.add('opacity-0');
+            modalContent.classList.remove('scale-100');
+            modalContent.classList.add('scale-95');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+                document.body.style.overflow = '';
+            }, 250);
+        }
+
+        closeModalBtn.addEventListener('click', closeModal);
+        modalCloseBtnBottom.addEventListener('click', closeModal);
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) closeModal();
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !modal.classList.contains('hidden')) closeModal();
+        });
+
+        // Переключение темы
+        const themeToggle = document.getElementById('theme-toggle');
+        const html = document.documentElement;
+
+        if (localStorage.getItem('theme') === 'dark') {
+            html.classList.add('dark');
+        }
+
+        themeToggle.addEventListener('click', () => {
+            html.classList.toggle('dark');
+            localStorage.setItem('theme', html.classList.contains('dark') ? 'dark' : 'light');
+        });
+
+        // Мобильное меню
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+
+        // Валидация формы обратной связи
+        const contactForm = document.getElementById('contact-form');
+        const feedback = document.getElementById('form-feedback');
+
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const subject = document.getElementById('subject').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const message = document.getElementById('message').value.trim();
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+            feedback.classList.remove('hidden', 'bg-wine/15', 'text-wine', 'dark:bg-wine-dark/20', 'dark:text-[#e07a88]', 'bg-olive/15', 'text-olive', 'dark:bg-olive-dark/20', 'dark:text-olive-dark');
+
+            if (!subject || !email || !message) {
+                feedback.textContent = 'Пожалуйста, заполните все обязательные поля.';
+                feedback.classList.add('bg-wine/15', 'text-wine', 'dark:bg-wine-dark/20', 'dark:text-[#e07a88]');
+                return;
+            }
+
+            if (!emailRegex.test(email)) {
+                feedback.textContent = 'Введите корректный адрес электронной почты.';
+                feedback.classList.add('bg-wine/15', 'text-wine', 'dark:bg-wine-dark/20', 'dark:text-[#e07a88]');
+                return;
+            }
+
+            feedback.textContent = 'Сообщение успешно отправлено! Ответ поступит в ближайшее время.';
+            feedback.classList.add('bg-olive/15', 'text-olive', 'dark:bg-olive-dark/20', 'dark:text-olive-dark');
+            contactForm.reset();
+        });
+    </script>
+</body>
+</html>
